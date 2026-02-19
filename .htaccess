@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Prevent listing directories
+    Options -Indexes
+
+    # Allow access to existing files/directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Optional: Redirect everything else to index.html or a router? 
+    # For now, we leave it simple.
+    # We might want to route all API calls to a central handler if we were building a full framework,
+    # but the current structure accesses php files directly (endpoints/run_process.php).
+</IfModule>

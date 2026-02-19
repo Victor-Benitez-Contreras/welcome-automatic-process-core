@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Welcome Automations</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader-container" class="loader-container">
+        <dotlottie-player src="https://vicbc.cl/verisure/img/lottiefiles/Verisure-Logo-Loader.lottie"
+            background="transparent" speed="1" style="min-width: 220px; min-height: 220px; width: 30%; height: auto;"
+            loop autoplay>
+        </dotlottie-player>
+    </div>
+
+    <!-- NavBar -->
+    <nav class="superior-bar">
+        <div class="navbar-inner">
+            <div style="display: flex; align-items: center;">
+                <img class="logo-verisure" src="img/verisure_logo_2025.png" alt="logo verisure">
+                <p class="principal-navbar-title">Automatic Welcome Process</p>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="records.html" class="nav-link">Registros</a>
+                <a href="upload.html" class="nav-link">Cargar Datos</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-principal">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Reglas de Envío</h1>
+            <button class="btn btn-primary" onclick="openModal()">
+                <i class="fa fa-plus"></i> Nueva Regla
+            </button>
+        </div>
+
+        <div id="auth-section">
+            <i class="fa fa-lock"
+                style="font-size: 3rem; color: var(--secondary-soft-gray-2); margin-bottom: 1.5rem;"></i>
+            <h2 style="margin-bottom: 1rem;">Acceso Restringido</h2>
+            <p style="color: var(--secondary-hard-grey); margin-bottom: 2rem;">Por favor, ingresa tu token de seguridad
+                para gestionar las reglas.</p>
+            <div style="max-width: 300px; margin: 0 auto;">
+                <input type="password" id="admin-token" class="form-input" placeholder="Token de Acceso"
+                    style="text-align: center; margin-bottom: 1rem;">
+                <button onclick="login()" class="btn btn-primary" style="width: 100%;">Ingresar</button>
+            </div>
+        </div>
+
+        <div id="main-section" style="display:none;">
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Segmento</th>
+                            <th>Días Offset</th>
+                            <th>Sufijo Template</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rules-body">
+                        <!-- inyección de información dinámica en la UI -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="ruleModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Nueva Regla</h2>
+            <form id="ruleForm" onsubmit="saveRule(event)">
+                <input type="hidden" id="ruleId">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Regla</label>
+                    <input type="text" id="name" class="form-input" required placeholder="Ej: Bienvenida Día 30">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Días después del alta</label>
+                    <input type="number" id="days_offset" class="form-input" required min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Segmento</label>
+                    <select id="segmento" class="form-input" required>
+                        <option value="todos">Todos los segmentos</option>
+                        <option value="residencial">Residencial</option>
+                        <option value="negocio">Negocio</option>
+                        <option value="ggcc">GGCC</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Sufijo Template (Opcional)</label>
+                    <input type="text" id="template_suffix" class="form-input" placeholder="Ej: _dia30">
+                    <small style="color:var(--secondary-hard-grey); display: block; margin-top: 0.25rem;">Si se deja
+                        vacío, usa los templates base.</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Estado</label>
+                    <select id="active" class="form-input">
+                        <option value="1">Activo</option>
+                        <option value="0">Inactivo</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/loader-animation.js"></script>
+</body>
+
+</html>

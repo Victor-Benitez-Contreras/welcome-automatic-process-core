@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBDD - Registros de Usuarios</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div id="loader-container" class="loader-container">
+        <dotlottie-player src="https://vicbc.cl/verisure/img/lottiefiles/Verisure-Logo-Loader.lottie"
+            background="transparent" speed="1" style="min-width: 220px; min-height: 220px; width: 30%; height: auto;"
+            loop autoplay>
+        </dotlottie-player>
+    </div>
+
+    <!-- NavBar -->
+    <nav class="superior-bar">
+        <div class="navbar-inner">
+            <div style="display: flex; align-items: center;">
+                <img class="logo-verisure" src="img/verisure_logo_2025.png" alt="logo verisure">
+                <p class="principal-navbar-title">Automatic Welcome Process</p>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="upload.html" class="nav-link">Cargar Datos</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-principal">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Registro de clientes</h1>
+            <div style="position: relative; width: 300px;">
+                <i class="fa fa-search"
+                    style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--secondary-medium-gray);"></i>
+                <input type="text" id="searchInput" class="form-input" placeholder="Buscar email o nombre..."
+                    style="padding-left: 2.5rem;">
+            </div>
+        </div>
+
+        <div class="data-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Nombre</th>
+                        <th>Instalación</th>
+                        <th>Fecha Alta</th>
+                        <th>Segmento</th>
+                        <th>Impactos</th>
+                        <th>Último Envío</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- Rows will be injected here -->
+                </tbody>
+            </table>
+            <div id="emptyState"
+                style="display: none; padding: 4rem; text-align: center; color: var(--secondary-medium-gray);">
+                <i class="fa fa-folder-open" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                No se encontraron registros.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+    <script src="js/records.js"></script>
+    <script>
+        let allUsers = [];
+
+        async function fetchUsers() {
+            try {
+                const response = await fetch('../api/endpoints/get_users.php');
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    allUsers = result.data;
+                    renderTable(allUsers);
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Fallo al conectar con la API');
+            }
+        }
+
+        function renderTable(users) {
+            const tbody = document.getElementById('userTableBody');
+            const emptyState = document.getElementById('emptyState');
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                const campaigns = user.campaigns_sent ? user.campaigns_sent.split(',') : [];
+                let campaignHtml = '';
+
+                if (campaigns.length > 0) {
+                    campaigns.forEach(c => {
+                        campaignHtml += `<span class="status-tag success" style="margin-right:4px; margin-bottom:4px;">${c}</span>`;
+                    });
+                } else {
+                    campaignHtml = `<span class="status-tag warning">En espera</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td style="font-weight: 500; color: var(--extra-web-black)">${user.email}</td>
+                    <td>${user.nombre || '-'}</td>
+                    <td style="font-family: monospace; font-size: 0.75rem;">${user.id_instalacion || '-'}</td>
+                    <td>${user.fecha_alta}</td>
+                    <td style="font-family: monospace;">${user.segmento}</td>
+                    <td>${campaignHtml}</td>
+                    <td>${user.fecha_envio_real || '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allUsers.filter(u =>
+                u.email.toLowerCase().includes(term) ||
+                (u.nombre && u.nombre.toLowerCase().includes(term)) ||
+                (u.id_instalacion && u.id_instalacion.toLowerCase().includes(term))
+            );
+            renderTable(filtered);
+        });
+
+        // Loader logic
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loader-container').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('loader-container').style.display = 'none';
+                }, 500);
+            }, 1000);
+        };
+
+        fetchUsers();
+    </script>
+</body>
+
+</html>

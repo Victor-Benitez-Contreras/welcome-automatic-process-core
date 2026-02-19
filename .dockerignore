@@ -1,0 +1,20 @@
+# Git
+.git
+.gitignore
+
+# System
+.DS_Store
+
+# IDEs
+.idea
+.vscode
+
+# Local Data (Prevent overwriting production data in container)
+api/data/database.sqlite
+api/data/*.log
+api/data/stats.json
+api/data/logs.json
+
+# Dependencies (Install fresh in container)
+vendor
+node_modules

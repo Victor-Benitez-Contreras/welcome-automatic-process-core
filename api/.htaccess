@@ -1,0 +1,18 @@
+# 1. Impedir que se listen los archivos de las carpetas
+Options -Indexes
+
+# 2. Denegar el acceso público a archivos sensibles (CSV, JSON, LOG)
+<FilesMatch "\.(csv|json|log|txt)$">
+    <IfModule authz_core_module>
+        Require all denied
+    </IfModule>
+    <IfModule !authz_core_module>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. Proteger archivos de configuración o scripts core
+<FilesMatch "(Processor|MailService)\.php$">
+    Require all denied
+</FilesMatch>

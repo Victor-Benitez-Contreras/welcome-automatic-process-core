@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="img/icono-sitio.ico">
+    <meta name="robots" content="noindex">
+    <title>Onboarding App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="loader-container" class="loader-container">
+        <dotlottie-player src="https://vicbc.cl/verisure/img/lottiefiles/Verisure-Logo-Loader.lottie"
+            background="transparent" speed="1" style="min-width: 220px; min-height: 220px; width: 30%; height: auto;"
+            loop autoplay>
+        </dotlottie-player>
+    </div>
+
+    <!-- NavBar -->
+    <nav class="superior-bar">
+        <div class="navbar-inner">
+            <div style="display: flex; align-items: center;">
+                <img class="logo-verisure" src="img/verisure_logo_2025.png" alt="logo verisure">
+                <p class="principal-navbar-title">Automatic Welcome Process</p>
+            </div>
+            <div class="nav-links">
+                <a href="upload.html" class="nav-link">Clientes database</a>
+                <a href="upload.html" class="nav-link">Cargar Datos</a>
+                <a href="admin.html" class="nav-link">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-principal">
+        <header>
+            <h1>Dashboard</h1>
+            <button id="btnRun" class="btn">Ejecutar envío manual</button>
+        </header>
+
+        <div class="cards">
+            <div class="card">
+                <h3 class="principal-metric-title">Pendientes Hoy</h3>
+                <p id="count-pendientes">0</p>
+            </div>
+        </div>
+
+        <!--Tabla de stats (extraídos desde mandrill app)-->
+        <div class="metrics-grid">
+            <div class="card card-principal">
+                <h3>Mensajes Enviados</h3>
+                <p class="metrics-value" id="metric-enviados">0</p>
+                <small>Volumen total histórico</small>
+            </div>
+
+            <div class="card card-bg-grey">
+                <h3>Pendientes</h3>
+                <p class="metrics-value" id="metric-pendientes">0</p>
+                <small>En cola de espera</small>
+            </div>
+
+            <div class="card card-bg-grey">
+                <h3>Aperturas (Open Rate)</h3>
+                <p class="metrics-value" id="metric-open-rate">0%</p>
+                <small id="metric-abiertos">0 unidades</small>
+            </div>
+
+            <div class="card card-bg-grey">
+                <h3>Interacción (CTR)</h3>
+                <p class="metrics-value" id="metric-ctr">0%</p>
+                <small id="metric-clics">0 clics</small>
+            </div>
+
+            <div class="card card-bg-grey">
+                <h3>Alertas (Spam/Rebotes)</h3>
+                <p class="metrics-value" id="metric-alertas">0</p>
+                <small id="metric-spam-rebotes">Problemas de entrega</small>
+            </div>
+        </div>
+
+        <!--Tabla de logs para controlar los envíos manuales y automáticos a través de cron-jobs-->
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Origen</th>
+                    <th>Enviados</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="log-table"></tbody>
+        </table>
+
+    </div>
+
+
+    <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
